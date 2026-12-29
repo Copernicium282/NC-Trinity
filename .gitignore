@@ -18,6 +18,9 @@ build/*
 .gradle
 run/
 
+# datagen cache
+src/generated/resources/.cache/
+
 # other
 eclipse/*
 /sources/

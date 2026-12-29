@@ -9,7 +9,7 @@ Branch: `1.21.1`. Dependency target: NuclearCraft-Neoteric (`nuclearcraft`).
 |---|---|---|---|
 | M0 | NeoForge 1.21.1 skeleton (build, empty `@Mod`, legacy-src) | **done** (2026-12-29, `./gradlew build` passed) | `./gradlew build` |
 | M1 | NC-Neoteric dependency + metadata | **done** (2026-12-29, `build` + `runServer` boot with all 3 mods) | `compileJava`, `runServer` |
-| M2 | Registries, config, data components, creative tab | pending | `build`, `runData` |
+| M2 | Registries, config, data components, creative tab, datagen | **done** (2026-12-29; `build` + `runData` passed) | `build`, `runData` |
 | M3 | Machines + GUI one system at a time | pending | GameTests |
 | M4 | Worldgen, entities, explosions, radiation | pending | GameTests |
 | M5 | Recipes, KubeJS/JEI/EMI, Patchouli | pending | `runData`, GameTests |

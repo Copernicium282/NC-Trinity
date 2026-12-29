@@ -33,5 +33,23 @@ compile link to Neoteric's public API (checked against the NuclearCraft-Neoteric
 Non-fatal log warning: one Neoteric recipe (`nuclearcraft:crystallizer/polonium`) references
 `mekanism:pellet_polonium`; Mekanism is not a declared dependency of Trinity.
 
-Known gaps: no registries/features yet (M2); `./gradlew runData` and `runGameTestServer` not
-added yet.
+### M2 — Foundation (registries, config, creative tab, datagen)
+
+- `trinity.config.TrinityConfig`: 23 config values ported from `legacy-src/.../TrinityConfig.java`
+  with identical keys, defaults and bounds, using `ModConfigSpec`; registered as COMMON
+  `trinity.toml` via `ModContainer#registerConfig`.
+- `trinity.registry.*`: `DeferredRegister` holders for blocks, items, fluid types/fluids,
+  block entities, entities, menus, sounds, data components, and creative tabs (no dummy entries).
+  `TrinityCreativeTabs.TRINITY` is a real tab using vanilla `Items.TNT` as its icon.
+- `trinity.datagen.TrinityDataGen` / `TrinityLangProvider`: `GatherDataEvent` client provider
+  emitting `src/generated/resources/assets/trinity/lang/en_us.json` (creative tab title plus all
+  config descriptions from legacy `en_us.lang`).
+- `build.gradle`: added `data` run configuration and `src/generated/resources` as a resource root
+  with `duplicatesStrategy = FAIL`; `.gitignore` ignores the datagen cache.
+
+| Command | Result |
+|---|---|
+| `./gradlew build runData --no-daemon` | **BUILD SUCCESSFUL in 13s**; provider `Languages: en_us for mod: trinity` wrote 25 translation keys |
+| `./gradlew build runData --no-daemon` (after dropping deprecated `bus = ...`) | **BUILD SUCCESSFUL in 11s**, no compiler warnings, generated files unchanged |
+
+Known gaps: no gameplay content yet (M3+); `runGameTestServer` has no tests yet.
