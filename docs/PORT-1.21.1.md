@@ -1,0 +1,51 @@
+# Port to Minecraft 1.21.1 / NeoForge
+
+Source: Forge 1.12.2 (`master`). Target: 1.21.1, NeoForge 21.1.268, Java 21.
+Branch: `1.21.1`. Dependency target: NuclearCraft-Neoteric (`nuclearcraft`).
+
+## Status
+
+| # | Milestone | Status | Verify by |
+|---|---|---|---|
+| M0 | NeoForge 1.21.1 skeleton (build, empty `@Mod`, legacy-src) | **done** (2026-12-29, `./gradlew build` passed) | `./gradlew build` |
+| M1 | NC-Neoteric dependency + metadata | pending | `compileJava`, `runServer` |
+| M2 | Registries, config, data components, creative tab | pending | `build`, `runData` |
+| M3 | Machines + GUI one system at a time | pending | GameTests |
+| M4 | Worldgen, entities, explosions, radiation | pending | GameTests |
+| M5 | Recipes, KubeJS/JEI/EMI, Patchouli | pending | `runData`, GameTests |
+| M6 | Verification hardening | pending | `build`, `runGameTestServer`, `runServer` |
+
+## Legacy scope
+
+- 88 Java files under `legacy-src/main/java/trinity/` (blocks, config, entities, explosion, fluid,
+  gui, handler, init, items, proxy, radiation, render, tabs, tiles, util, world).
+- Something to note from legacy metadata: credits HBM for the explosion algorithm and mushroom
+  cloud rendering.
+
+## Dependency map (blockers)
+
+| Legacy dependency | 1.21.1 replacement | Status |
+|---|---|---|
+| CraftTweaker2 / GroovyScript | KubeJS (via Neoteric integration) | decide |
+| CoFHCore / RedstoneFlux | NeoForge Energy / Neoteric energy | decide |
+| OpenComputers | CC: Tweaked or drop | decide |
+| Baubles | Curios or drop | decide |
+| Tinkers' / Construct's Armory / Mantle | likely drop/rebuild | decide |
+| IndustrialCraft 2 | drop | decide |
+| BuildCraft API | drop | decide |
+| Patchouli | Patchouli 1.21.1-93 | keep optional |
+| Bookshelf / GameStages | drop | decide |
+| MixinBooter | native NeoForge mixins | remove |
+| ContentTweaker | datagen / KubeJS | replace |
+
+## Steps
+
+1. M0 skeleton: new build files, wrapper, `neoforge.mods.toml` template, main class, legacy-src move.
+2. M1: add Neoteric + Nuclear Radiation dependency, declare in `neoforge.mods.toml`.
+3. M2: foundation registries/config/data.
+4. M3+: per-system slices with `<SYSTEM>_MIGRATION.md` docs and GameTests.
+
+## Save compatibility notes
+
+1.12.2 item/block metadata and NBT do not map automatically; legacy worlds will not migrate
+without a data fixer. Document explicitly in the changelog.
