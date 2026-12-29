@@ -11,6 +11,10 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
     mavenCentral()
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
 }
 
 neoForge {
@@ -45,6 +49,11 @@ neoForge {
     }
 }
 
+dependencies {
+    implementation "maven.modrinth:nuclearcraft-neoteric:${neoteric_version}"
+    implementation "maven.modrinth:nuclear-radiation:${nuclear_radiation_version}"
+}
+
 def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
     def replaceProperties = [
             minecraft_version_range: minecraft_version_range,
@@ -56,7 +65,9 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
             mod_version            : mod_version,
             mod_authors            : mod_authors,
             mod_description        : mod_description,
-            mod_credits            : mod_credits
+            mod_credits            : mod_credits,
+            neoteric_version       : neoteric_version,
+            nuclear_radiation_min  : nuclear_radiation_min
     ]
     inputs.properties replaceProperties
     expand replaceProperties

@@ -8,7 +8,7 @@ Branch: `1.21.1`. Dependency target: NuclearCraft-Neoteric (`nuclearcraft`).
 | # | Milestone | Status | Verify by |
 |---|---|---|---|
 | M0 | NeoForge 1.21.1 skeleton (build, empty `@Mod`, legacy-src) | **done** (2026-12-29, `./gradlew build` passed) | `./gradlew build` |
-| M1 | NC-Neoteric dependency + metadata | pending | `compileJava`, `runServer` |
+| M1 | NC-Neoteric dependency + metadata | **done** (2026-12-29, `build` + `runServer` boot with all 3 mods) | `compileJava`, `runServer` |
 | M2 | Registries, config, data components, creative tab | pending | `build`, `runData` |
 | M3 | Machines + GUI one system at a time | pending | GameTests |
 | M4 | Worldgen, entities, explosions, radiation | pending | GameTests |
@@ -21,6 +21,17 @@ Branch: `1.21.1`. Dependency target: NuclearCraft-Neoteric (`nuclearcraft`).
   gui, handler, init, items, proxy, radiation, render, tabs, tiles, util, world).
 - Something to note from legacy metadata: credits HBM for the explosion algorithm and mushroom
   cloud rendering.
+
+## Pinned runtime dependencies (M1)
+
+| Artifact | Version | Source | Required by |
+|---|---|---|---|
+| `maven.modrinth:nuclearcraft-neoteric` | 1.3.18 | Modrinth Maven (`Qvd8pl5G`) | Trinity (`nuclearcraft`) |
+| `maven.modrinth:nuclear-radiation` | 1.0.18 | Modrinth Maven (`mSYf8LRC`) | Neoteric (`nuclear_radiation`, `[1.0.2,)`) |
+
+Declared in `neoforge.mods.toml` with `ordering="AFTER"`, `side="BOTH"`.
+Compile link verified via `trinity.compat.NeotericCompat` importing
+`igentuman.nc.api.ILongEnergyStorage` (from the NuclearCraft-Neoteric 1.3.18 source).
 
 ## Dependency map (blockers)
 

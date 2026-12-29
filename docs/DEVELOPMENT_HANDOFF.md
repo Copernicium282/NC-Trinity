@@ -17,4 +17,21 @@ Commands:
 |---|---|
 | `./gradlew build --no-daemon` | **BUILD SUCCESSFUL in 5m 48s** (2026-12-29; first run downloaded Minecraft 1.21.1 / NeoForge 21.1.268 artifacts). Output: `build/libs/trinity-1.21.1-1.5.g.jar` (1.4K), expanded `neoforge.mods.toml` verified. |
 
-Known gaps: no Neoteric dependency yet (M1); no registries/features yet.
+### M1 — NC-Neoteric dependency integration
+
+Pinned `maven.modrinth:nuclearcraft-neoteric:1.3.18` and
+`maven.modrinth:nuclear-radiation:1.0.18` via `https://api.modrinth.com/maven`; declared both
+in `src/main/templates/META-INF/neoforge.mods.toml` (`ordering="AFTER"`, `side="BOTH"`).
+`trinity.compat.NeotericCompat` imports `igentuman.nc.api.ILongEnergyStorage` to prove the
+compile link to Neoteric's public API (checked against the NuclearCraft-Neoteric 1.3.18 source).
+
+| Command | Result |
+|---|---|
+| `./gradlew build --no-daemon` | **BUILD SUCCESSFUL in 48s** |
+| `./gradlew runServer --no-daemon` (headless smoke) | Mod List loaded `Trinity 1.5.g`, `NuclearCraft: Neoteric 1.3.18`, `Nuclear Radiation 1.0.18`; server reached `Done (5.162s)!` and `Trinity loaded for Minecraft 1.21.1 / NeoForge`. Process ended by timeout because Gradle dev-run stdin is not attached; no mod-loading errors. |
+
+Non-fatal log warning: one Neoteric recipe (`nuclearcraft:crystallizer/polonium`) references
+`mekanism:pellet_polonium`; Mekanism is not a declared dependency of Trinity.
+
+Known gaps: no registries/features yet (M2); `./gradlew runData` and `runGameTestServer` not
+added yet.
