@@ -18,6 +18,14 @@ public final class TrinityCreativeTabs {
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.trinity"))
                     .icon(() -> new ItemStack(Items.TNT))
+                    .displayItems((parameters, output) -> {
+                        output.accept(TrinityBlocks.LIGHT_CONTAINER.get());
+                        output.accept(TrinityBlocks.MEDIUM_CONTAINER.get());
+                        output.accept(TrinityBlocks.HEAVY_CONTAINER.get());
+                        output.accept(TrinityItems.LIGHT_SHIELDED_PIG.get());
+                        output.accept(TrinityItems.MEDIUM_SHIELDED_PIG.get());
+                        output.accept(TrinityItems.HEAVY_SHIELDED_PIG.get());
+                    })
                     .build()
     );
 

@@ -53,3 +53,59 @@ Non-fatal log warning: one Neoteric recipe (`nuclearcraft:crystallizer/polonium`
 | `./gradlew build runData --no-daemon` (after dropping deprecated `bus = ...`) | **BUILD SUCCESSFUL in 11s**, no compiler warnings, generated files unchanged |
 
 Known gaps: no gameplay content yet (M3+); `runGameTestServer` has no tests yet.
+
+### M3 first slice — Shielded Containers
+
+Ported `light_container`, `medium_container`, `heavy_container` blocks/items and
+`light_shielded_pig`, `medium_shielded_pig`, `heavy_shielded_pig` items with 9-slot block entity,
+radioactive-only one-item slots, menu/screen, right-click opening, shift-click transfer,
+drop/place contents persistence, NR `IShieldingBlock`/`IRadiatingContainer`/`RadiationBindings`
+radiation behavior and tooltips, creative tab entries, datagen models/lang, and three GameTests.
+See `docs/SHIELDED_CONTAINER_MIGRATION.md` for mapping and blockers (legacy 1.12 radiation config
+formula / `RadioactiveSource2` / legacy PIG registration bug / recipes deferred to M5).
+
+| Command | Result |
+|---|---|
+| `./gradlew compileJava` | **BUILD SUCCESSFUL in 9s** |
+| `./gradlew runData` | **BUILD SUCCESSFUL in 8s**; all providers finished; generated 3 blockstate JSONs, 3 block models, 6 item models, updated `en_us.json` (13 files written) |
+| `./gradlew runGameTestServer` (initial run) | Failed 1 of 3 tests: right-click assertion called `useItemOn` and observed `PASS_TO_DEFAULT_BLOCK_INTERACTION`; fixed test to call the `useWithoutItem` path |
+| `./gradlew runGameTestServer` | **BUILD SUCCESSFUL in 13s**; `3 GAME TESTS COMPLETE`, `All 3 required tests passed :)` (slot/shift-click, drop/place persistence, radiation/registration/right-click) |
+| `./gradlew build` | **BUILD SUCCESSFUL in 863ms**; `build/libs/trinity-1.21.1-1.5.g.jar` assembled |
+| `./gradlew runServer` (headless boot, timeout 90s) | Mod list loaded Trinity 1.5.g + Neoteric 1.3.18 + NR 1.0.18; logged `Trinity loaded for Minecraft 1.21.1 / NeoForge` and `Done (2.153s)!`; exited by timeout (`124`) after boot check because dev-run stdin was not attached. Non-fatal Neoteric recipe warning for `mekanism:pellet_polonium` remains. |
+
+Client rendering (screen, block/item models, GUI texture) is **unverified** until observed in a
+running client.
+
+### M3 audit fixes — Shielded Containers
+
+Applied the M3 audit fixes on branch `1.21.1`:
+
+- Drop lifecycle moved to `ShieldedContainerBlock.getDrops`: survival break drops exactly one
+  container item with `Items` + `Radioactivity`, creative break drops none, and explosions /
+  non-player removal drop exactly one with contents (no `playerWillDestroy` drop, so future loot
+  tables cannot double-drop).
+- NR 1.0.18 parity: `ShieldedRadiation` mirrors `ContainerRadiationTicker` atom halving and
+  `ContainerRadSource` xray + neutron attenuation (alpha/beta zero); `getRadioactivity`,
+  `getRadiation`, block-item exact tooltips and an estimate fallback label reflect that baseline.
+- Storage hardening: `setItem` now enforces radioactive-only one-item slots, `loadAdditional`
+  sanitizes malformed `Items` NBT, and capability `InvWrapper` paths are covered.
+- Right-click GameTest uses a real `ServerPlayer` mock and asserts `ShieldedContainerMenu` opens.
+- PIG emission uses legacy per-stack formula then stack count, rejects non-finite radioactivity,
+  and is documented as tooltip-only / not registered with NR. Block-item tags guard NaN/Infinity.
+- `quickMoveStack` now calls `onTake` with standard move/count handling.
+- `gradle.properties` sets `nuclear_radiation_min=1.0.18`.
+- `.gitignore` adds `__pycache__/`, `*.pyc`, `node_modules/`, `.env*`.
+- GameTests expanded from 3 to 9 and use a deterministic `nr:cf_252` `RadiationComponent` fixture.
+
+| Command | Result |
+|---|---|
+| `./gradlew compileJava` | **BUILD SUCCESSFUL in 509ms** (exit 0) |
+| `./gradlew runData` | **BUILD SUCCESSFUL in 8s**; 1 file written, `en_us.json` gained `tooltip.trinity.shielded.radiation_estimate` |
+| `./gradlew runGameTestServer` (initial audit run) | Failed 3 of 9 tests due to test setup: `malformednbtsanitization` (save tag not assigned), `radiationparitywithscannedcontainerradsource` (fixture activity below `world_source_min_bq`), `rightclickopensmenuforserverplayer` (mock player login fired NR datapack sync payload without negotiated channel); fixed tests/fixture/mock connection |
+| `./gradlew runGameTestServer` (final) | **BUILD SUCCESSFUL in 13s**; `9 GAME TESTS COMPLETE`, `All 9 required tests passed :)` |
+| `./gradlew build` | **BUILD SUCCESSFUL in 563ms**; `build/libs/trinity-1.21.1-1.5.g.jar` assembled |
+
+Note: one GameTest logs `Tried to load invalid item: 'Unknown registry key ... minecraft:not_an_item'`
+because the malformed-NBT test intentionally includes an invalid item id. The test still passes.
+The non-fatal Neoteric recipe warning for `mekanism:pellet_polonium` remains. Client rendering
+(screen, block/item models, GUI texture) is **unverified** until observed in a running client.

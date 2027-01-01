@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "trinity:block/heavy_shielded_top",
+    "side": "trinity:block/heavy_shielded_side"
+  }
+}

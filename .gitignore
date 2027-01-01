@@ -27,3 +27,9 @@ eclipse/*
 /libs/
 *.suo
 /.vs
+
+# python / node / local env
+__pycache__/
+*.pyc
+node_modules/
+.env*

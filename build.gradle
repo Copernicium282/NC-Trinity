@@ -17,6 +17,18 @@ repositories {
     }
 }
 
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    gameTestImplementation.extendsFrom implementation
+    gameTestRuntimeOnly.extendsFrom runtimeOnly
+}
+
 neoForge {
     version = project.neo_version
     parchment {
@@ -26,6 +38,10 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet sourceSets.main
+        }
+        trinityGameTest {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gameTest
         }
     }
     runs {
@@ -44,6 +60,8 @@ neoForge {
         }
         gameTestServer {
             type = 'gameTestServer'
+            loadedMods = [neoForge.mods.trinityGameTest]
+            gameDirectory = file('run/gametest')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
         data {
@@ -51,6 +69,23 @@ neoForge {
             programArguments.addAll '--mod', project.mod_id, '--all',
                     '--output', file('src/generated/resources/').getAbsolutePath(),
                     '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+    }
+    addModdingDependenciesTo sourceSets.gameTest
+}
+
+def gameTestLog = layout.projectDirectory.file('run/gametest/logs/latest.log')
+tasks.named('runGameTestServer') {
+    doFirst {
+        def logFile = gameTestLog.asFile
+        if (logFile.exists() && !logFile.delete()) {
+            throw new GradleException("Cannot clear the previous GameTest log: ${logFile}")
+        }
+    }
+    doLast {
+        def logFile = gameTestLog.asFile
+        if (!logFile.exists() || !(logFile.getText('UTF-8') =~ /All [1-9][0-9]* required tests passed/).find()) {
+            throw new GradleException("GameTests did not report a successful required-test summary. Inspect ${logFile}")
         }
     }
 }
