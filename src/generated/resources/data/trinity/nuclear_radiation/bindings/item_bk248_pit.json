@@ -1,0 +1,12 @@
+{
+  "type": "item",
+  "isotopes": {
+    "nr:bk_248": {
+      "atoms": 2.1700851452427045E21
+    },
+    "nr:po_210": {
+      "atoms": 4.771507880759348E11
+    }
+  },
+  "target": "trinity:bk248_pit"
+}

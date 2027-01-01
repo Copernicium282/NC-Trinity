@@ -1,0 +1,9 @@
+{
+  "type": "block",
+  "isotopes": {
+    "nr:cs_137": {
+      "atoms": 7.554400249842969E22
+    }
+  },
+  "target": "trinity:salted_sand"
+}

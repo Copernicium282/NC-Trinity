@@ -1,0 +1,9 @@
+{
+  "type": "item",
+  "isotopes": {
+    "nr:po_210": {
+      "atoms": 3.8649213834150715E15
+    }
+  },
+  "target": "trinity:neutron_initiator"
+}

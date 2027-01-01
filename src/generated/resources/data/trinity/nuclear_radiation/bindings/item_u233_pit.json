@@ -1,0 +1,12 @@
+{
+  "type": "item",
+  "isotopes": {
+    "nr:po_210": {
+      "atoms": 4.771507880759348E11
+    },
+    "nr:u_233": {
+      "atoms": 2.232316510023203E21
+    }
+  },
+  "target": "trinity:u233_pit"
+}

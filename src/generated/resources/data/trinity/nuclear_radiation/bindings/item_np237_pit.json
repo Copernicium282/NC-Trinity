@@ -1,0 +1,12 @@
+{
+  "type": "item",
+  "isotopes": {
+    "nr:np_237": {
+      "atoms": 2.242821947854532E21
+    },
+    "nr:po_210": {
+      "atoms": 4.771507880759348E11
+    }
+  },
+  "target": "trinity:np237_pit"
+}

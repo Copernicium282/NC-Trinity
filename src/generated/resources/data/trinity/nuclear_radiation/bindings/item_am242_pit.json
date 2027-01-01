@@ -1,0 +1,12 @@
+{
+  "type": "item",
+  "isotopes": {
+    "nr:am_242": {
+      "atoms": 4.011211583886038E14
+    },
+    "nr:po_210": {
+      "atoms": 4.771507880759348E11
+    }
+  },
+  "target": "trinity:am242_pit"
+}

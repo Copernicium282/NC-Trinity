@@ -109,3 +109,29 @@ Note: one GameTest logs `Tried to load invalid item: 'Unknown registry key ... m
 because the malformed-NBT test intentionally includes an invalid item id. The test still passes.
 The non-fatal Neoteric recipe warning for `mekanism:pellet_polonium` remains. Client rendering
 (screen, block/item models, GUI texture) is **unverified** until observed in a running client.
+
+### M4 material/radiation slice
+
+Ported 6 blocks (`trinitite`, `solid_trinitite`, `radioactive_earth`, `radioactive_earth2`,
+`salted_sand`, `salted_sand2`) and 20 items (`trinitite_shard`, `gem_witherite`,
+`gem_dust_witherite`, `barium`, `compound_barium_nitrate`, `compound_barium_oxide`,
+`compound_lithium_deuteride`, `dust_au_198`, `ingot_au_198`, `source_au_198`, 9 pits,
+`neutron_initiator`) on branch `1.21.1`. Added generated loot tables (trinitite drops 1 sand +
+1 shard; other blocks drop self), datapack-only NR radiation bindings (23 JSON files under
+`data/trinity/nuclear_radiation/bindings/`), chunk soil Cs-137 pulse on random tick, 1/5 decay
+chains, falling salted sand, creative tab entries (including legacy-omitted `salted_sand2`),
+models/textures/lang, and 7 GameTests. See `docs/MATERIAL_MIGRATION.md` for mapping convention,
+parity, gaps and verification details.
+
+| Command | Result |
+|---|---|
+| `./gradlew compileJava` | **BUILD SUCCESSFUL in 644ms** (exit 0) |
+| `./gradlew runData` | **BUILD SUCCESSFUL in 7s** (exit 0); all providers finished; 0 files rewritten (initial run wrote 68 files) |
+| `./gradlew runGameTestServer` | **BUILD SUCCESSFUL in 11s** (exit 0); `16 GAME TESTS COMPLETE`, `All 16 required tests passed :)` (7 `trinity.materials` tests + 9 `trinity.shielded_container` tests) |
+| `./gradlew build` | **BUILD SUCCESSFUL in 365ms** (exit 0); `build/libs/trinity-1.21.1-1.5.g.jar` assembled |
+| `timeout 90 ./gradlew runServer` | Exit 124 (expected) after `Trinity loaded for Minecraft 1.21.1 / NeoForge` and `Done (1.953s)!`; only the non-fatal Neoteric `mekanism:pellet_polonium` recipe warning appears |
+
+Gaps: Gold-198 (`dust_au_198`, `ingot_au_198`, `source_au_198`) has no NR isotope in 1.0.18, so
+it is plain stack-64 items with no binding/tooltip (legacy `GOLD_198 = 135.428` rad/t blocked).
+Recipes, ore dictionary/tags, detonator, baratol, cores, bombs, explosive charges and fluids are
+deferred. Client rendering is **unverified** until observed in a running client.

@@ -1,0 +1,12 @@
+{
+  "type": "item",
+  "isotopes": {
+    "nr:po_210": {
+      "atoms": 4.771507880759348E11
+    },
+    "nr:pu_239": {
+      "atoms": 2.226985890615145E21
+    }
+  },
+  "target": "trinity:pu239_pit"
+}

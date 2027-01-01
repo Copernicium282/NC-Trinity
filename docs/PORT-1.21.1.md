@@ -11,7 +11,7 @@ Branch: `1.21.1`. Dependency target: NuclearCraft-Neoteric (`nuclearcraft`).
 | M1 | NC-Neoteric dependency + metadata | **done** (2026-12-29, `build` + `runServer` boot with all 3 mods) | `compileJava`, `runServer` |
 | M2 | Registries, config, data components, creative tab, datagen | **done** (2026-12-29; `build` + `runData` passed) | `build`, `runData` |
 | M3 | Machines + GUI one system at a time | **in progress** — Shielded Container first slice done (blocks, 9-slot BE, radioactive-only slots, menu/screen, opening/shift-click, drop/place persistence, NR shielding/emission/tooltip, creative tab, datagen, 9 GameTests; M3 audit fixes applied); see `docs/SHIELDED_CONTAINER_MIGRATION.md` | `build`, `runData`, `runGameTestServer`, `runServer` |
-| M4 | Worldgen, entities, explosions, radiation | pending | GameTests |
+| M4 | Worldgen, entities, explosions, radiation | **in progress**: material/radiation slice done (6 blocks, 20 items, loot tables, 23 NR datapack bindings, chunk Cs-137 pulse, decay chains, falling salted sand, creative tab, datagen, 7 new GameTests -> 16 total; gold-198 binding blocked, client rendering unverified); see `docs/MATERIAL_MIGRATION.md` | `build`, `runData`, `runGameTestServer`, `runServer` |
 | M5 | Recipes, KubeJS/JEI/EMI, Patchouli | pending | `runData`, GameTests |
 | M6 | Verification hardening | pending | `build`, `runGameTestServer`, `runServer` |
 

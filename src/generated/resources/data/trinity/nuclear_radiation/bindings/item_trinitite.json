@@ -1,0 +1,9 @@
+{
+  "type": "item",
+  "isotopes": {
+    "nr:cs_137": {
+      "atoms": 7.554400249842969E18
+    }
+  },
+  "target": "trinity:trinitite"
+}

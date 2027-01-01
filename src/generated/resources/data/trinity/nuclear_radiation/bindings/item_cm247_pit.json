@@ -1,0 +1,12 @@
+{
+  "type": "item",
+  "isotopes": {
+    "nr:cm_247": {
+      "atoms": 2.2395278698904711E21
+    },
+    "nr:po_210": {
+      "atoms": 4.771507880759348E11
+    }
+  },
+  "target": "trinity:cm247_pit"
+}

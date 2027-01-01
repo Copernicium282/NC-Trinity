@@ -1,0 +1,12 @@
+{
+  "type": "item",
+  "isotopes": {
+    "nr:cf_249": {
+      "atoms": 2.226507359019015E21
+    },
+    "nr:po_210": {
+      "atoms": 4.771507880759348E11
+    }
+  },
+  "target": "trinity:cf249_pit"
+}

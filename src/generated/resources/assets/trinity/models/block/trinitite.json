@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/sand",
+    "east": "trinity:block/trinitite_side",
+    "north": "trinity:block/trinitite_side",
+    "south": "trinity:block/trinitite_side",
+    "up": "trinity:block/trinitite_top",
+    "west": "trinity:block/trinitite_side"
+  }
+}
