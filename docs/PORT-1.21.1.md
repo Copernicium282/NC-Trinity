@@ -15,6 +15,15 @@ Branch: `1.21.1`. Dependency target: NuclearCraft-Neoteric (`nuclearcraft`).
 | M5 | Recipes, KubeJS/JEI/EMI, Patchouli | pending | `runData`, GameTests |
 | M6 | Verification hardening | pending | `build`, `runGameTestServer`, `runServer` |
 
+## Compatibility direction
+
+Legacy Trinity 1.x was built for NuclearCraft: Overhauled. The 1.21.1 target is
+NuclearCraft-Neoteric, which is based on pre-overhaul NuclearCraft, so some Overhaul APIs and
+surrounding compatibility layers are absent. Strategy: use the parts of the Neoteric and Nuclear
+Radiation 1.21.1 APIs that apply, and implement a Trinity-side bridge for Overhaul-only behavior
+where needed. Every bridge or missing API is recorded in the per-system migration docs and in
+`docs/DEVELOPMENT_HANDOFF.md`.
+
 ## Legacy scope
 
 - 88 Java files under `legacy-src/main/java/trinity/` (blocks, config, entities, explosion, fluid,
