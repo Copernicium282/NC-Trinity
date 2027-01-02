@@ -1,8 +1,9 @@
-# NC-Trinity
+# Neo-Trinity
 
-Addon for NuclearCraft — brings nuclear explosions and all related stuff.
+Addon for NuclearCraft: Neoteric — brings nuclear explosions and all related stuff.
 
 Original source: https://git.qtechofficial.com/qtechindustries/trinity
+Reference source for port: https://github.com/igentuman/NC-Trinity/tree/master
 
 ## Branches
 
@@ -19,3 +20,6 @@ Requires JDK 21.
 ```
 
 The legacy 1.12.2 sources are kept under `legacy-src/` for reference and are not compiled.
+
+## Disclaimer
+This 1.21.1 port of Trinity for NuclearCraft: Neoteric is being made with substantial AI assistance. If you are a developer or tester and find any bugs, issues, or discrepancies, please raise an issue, and I'll look into it.
